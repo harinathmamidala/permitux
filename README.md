@@ -50,40 +50,134 @@ menu. Your saved settings stay as they are.
 
 ## Install
 
-There are no ready-made packages yet. You need Rust 1.92 or newer, a C++ compiler and the
-development files of Qt 6.
+Download the file for your system from the **[latest release](https://github.com/harinathmamidala/permitux/releases/latest)**, open a
+terminal in the folder it is in, and run the command.
+
+| System | File | Command |
+|---|---|---|
+| Arch, CachyOS, Manjaro, EndeavourOS | `.pkg.tar.zst` | `sudo pacman -U ./permitux-*.pkg.tar.zst` |
+| Debian 12+, Ubuntu 22.04+, Mint 21+, Pop!_OS, Zorin | `.deb` | `sudo apt install ./permitux_*_amd64.deb` |
+| Fedora | `.rpm` | `sudo dnf install ./permitux-*.x86_64.rpm` |
+| AlmaLinux, Rocky Linux, RHEL 9 | `.rpm` | `sudo dnf install epel-release`, then as for Fedora |
+| openSUSE Tumbleweed | `.rpm` | `sudo zypper install --allow-unsigned-rpm ./permitux-*.x86_64.rpm` |
+| Any other, or without root | `.tar.gz` | see below |
+
+The packages are for 64-bit Intel and AMD processors. To check a download, put `SHA256SUMS`
+beside it and run `sha256sum -c --ignore-missing SHA256SUMS`.
+
+**Any other system, for your user only.** Install `bubblewrap`, `xdg-dbus-proxy`, Qt 6 and its
+SVG module from your distribution, then:
+
+```sh
+tar -xf permitux-*-x86_64.tar.gz
+cd permitux-*/
+./permitux-launch install
+```
+
+It needs glibc 2.34 or newer. On Ubuntu 24.04 and its relatives use the .deb: it brings the
+AppArmor profile without which that system does not allow sandboxes.
+
+## Compile it yourself
+
+Three steps: install the tools, compile, install the package that comes out. Compiling needs
+Rust 1.93 or newer.
+
+<details>
+<summary><b>Arch, CachyOS, Manjaro, EndeavourOS</b></summary>
+
+```sh
+sudo pacman -S --needed base-devel git rust
+git clone https://github.com/harinathmamidala/permitux
+cd permitux/packaging/arch
+makepkg -si
+```
+
+`makepkg -si` also installs what PermiTux needs, runs the tests and installs the package.
+</details>
+
+<details>
+<summary><b>Debian 12 and 13, Ubuntu 22.04 and 24.04, Mint, Pop!_OS, Zorin</b></summary>
+
+Their own Rust is too old, so it comes from [rustup.rs](https://rustup.rs), the official
+installer. It puts Rust into your home folder.
+
+```sh
+sudo apt install git curl g++ pkg-config qt6-base-dev libgl-dev
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+. "$HOME/.cargo/env"
+git clone https://github.com/harinathmamidala/permitux
+cd permitux
+packaging/build-packages.sh
+sudo apt install ./dist/permitux_*_amd64.deb
+```
+</details>
+
+<details>
+<summary><b>Ubuntu 26.04</b></summary>
+
+```sh
+sudo apt install git cargo g++ pkg-config qt6-base-dev libgl-dev
+git clone https://github.com/harinathmamidala/permitux
+cd permitux
+packaging/build-packages.sh
+sudo apt install ./dist/permitux_*_amd64.deb
+```
+</details>
+
+<details>
+<summary><b>Fedora</b></summary>
+
+```sh
+sudo dnf install git cargo gcc-c++ qt6-qtbase-devel rpm-build
+git clone https://github.com/harinathmamidala/permitux
+cd permitux
+packaging/build-packages.sh
+sudo dnf install ./dist/permitux-*.x86_64.rpm
+```
+</details>
+
+<details>
+<summary><b>AlmaLinux, Rocky Linux, RHEL 9</b></summary>
+
+```sh
+sudo dnf install epel-release
+sudo dnf install --enablerepo=crb git cargo gcc-c++ qt6-qtbase-devel rpm-build
+git clone https://github.com/harinathmamidala/permitux
+cd permitux
+packaging/build-packages.sh
+sudo dnf install ./dist/permitux-*.x86_64.rpm
+```
+</details>
+
+<details>
+<summary><b>openSUSE Tumbleweed</b></summary>
+
+```sh
+sudo zypper install git cargo gcc-c++ qt6-base-devel rpm-build
+git clone https://github.com/harinathmamidala/permitux
+cd permitux
+packaging/build-packages.sh
+sudo zypper install --allow-unsigned-rpm ./dist/permitux-*.x86_64.rpm
+```
+</details>
+
+<details>
+<summary><b>Any other system</b></summary>
+
+Install Rust, a C++ compiler, `pkg-config` and the development files of Qt 6, and for running
+it `bubblewrap`, `xdg-dbus-proxy` and Qt's SVG module. Then, for your user only:
 
 ```sh
 git clone https://github.com/harinathmamidala/permitux
 cd permitux
-```
-
-**Arch, CachyOS, Manjaro, EndeavourOS**
-
-```sh
-cd packaging/arch && makepkg -si
-```
-
-**Debian 12+, Ubuntu 22.04+, Mint, Pop!_OS**
-
-```sh
-sudo apt install g++ pkg-config qt6-base-dev dpkg-dev
-packaging/build-packages.sh
-sudo apt install ./dist/permitux_*_amd64.deb
-```
-
-**Any other, for your user only**
-
-```sh
 cargo build --release
 target/release/permitux-launch install
 ```
+</details>
 
-This needs `bubblewrap`, `xdg-dbus-proxy` and Qt's SVG module at run time. On Ubuntu 24.04
-and its relatives use the .deb: it brings the AppArmor profile without which that system
-does not allow sandboxes.
+`cargo test` runs the tests. They check from inside a restricted app what it can still reach.
 
-### Remove
+## Remove
 
 Run `permitux-launch uninstall` **first**, as your normal user. It deletes the launchers
 PermiTux made in your home folder and keeps your settings. Then remove the package as usual.
@@ -128,6 +222,6 @@ More: [design and known limits](docs/ARCHITECTURE.md) ·
 
 ## License
 
-[GPL-3.0-or-later](LICENSE). Run the tests with `cargo test`.
+[GPL-3.0-or-later](LICENSE).
 
 The pictures show the real program with sample apps.

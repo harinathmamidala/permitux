@@ -11,8 +11,9 @@ makedepends=(cargo)
 optdepends=('flatpak: control Flatpak applications'
             'systemd: resource limits')
 install=permitux.install
-# Rust's linker cannot read the C++ files GCC makes for its own LTO.
-options=(!lto)
+# The linker of Rust cannot read the C++ files GCC makes for its own LTO. There are
+# no debug symbols to split off.
+options=(!lto !debug)
 
 _tree() { cd "$startdir/../.."; export CARGO_TARGET_DIR="$srcdir/target"; }
 

@@ -2,7 +2,7 @@
 # Makes the .deb package and the archive for installing without one, and an .rpm
 # package where rpmbuild exists. Run it on the oldest system that should be able
 # to use them: programs built on Ubuntu 22.04 run on everything newer.
-# Needs: Rust, a C++ compiler, qt6-base-dev, pkg-config, dpkg-dev.
+# What to install first is in README.md.
 #
 #   packaging/build-packages.sh [OUTPUT FOLDER]
 set -eu
