@@ -1,0 +1,43 @@
+# Builds the source tree this file is in. Run makepkg from this folder.
+pkgname=permitux
+pkgver=0.4.0
+pkgrel=1
+pkgdesc='Per-application permissions for Linux desktop applications'
+arch=(x86_64)
+url='https://github.com/harinathmamidala/permitux'
+license=(GPL-3.0-or-later)
+depends=(bubblewrap glibc libgcc libstdc++ qt6-base qt6-svg xdg-dbus-proxy)
+makedepends=(cargo)
+optdepends=('flatpak: control Flatpak applications'
+            'systemd: resource limits')
+install=permitux.install
+# Rust's linker cannot read the C++ files GCC makes for its own LTO.
+options=(!lto)
+
+_tree() { cd "$startdir/../.."; export CARGO_TARGET_DIR="$srcdir/target"; }
+
+# Keeps the path of your home folder out of the programs.
+export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$HOME=~"
+export CXXFLAGS="$CXXFLAGS -ffile-prefix-map=$HOME=~"
+
+prepare() {
+  _tree
+  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+}
+
+build() {
+  _tree
+  cargo build --release --frozen
+}
+
+check() {
+  _tree
+  cargo test --frozen
+}
+
+package() {
+  _tree
+  install -Dm755 -t "$pkgdir/usr/bin" "$CARGO_TARGET_DIR"/release/permitux{,-launch}
+  install -Dm644 -t "$pkgdir/usr/share/applications" packaging/io.github.harinathmamidala.PermiTux.desktop
+  install -Dm644 -t "$pkgdir/usr/share/doc/permitux" README.md docs/*.md
+}

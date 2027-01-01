@@ -1,0 +1,15 @@
+Package: permitux
+Version: @VERSION@
+Architecture: amd64
+Maintainer: harinathmamidala <104420766+harinathmamidala@users.noreply.github.com>
+Homepage: https://github.com/harinathmamidala/permitux
+Section: admin
+Priority: optional
+Depends: bubblewrap, xdg-dbus-proxy, libc6 (>= @GLIBC@), libgcc-s1, libstdc++6 (>= 11), libqt6widgets6 (>= 6.2), libqt6gui6t64 | libqt6gui6, libqt6core6t64 | libqt6core6, qt6-qpa-plugins, qt6-svg-plugins | libqt6svg6 (<< 6.6)
+Recommends: qt6-wayland
+Suggests: flatpak
+Description: Per-application permissions for desktop applications
+ Decide for each application whether it may use the internet, your files, the
+ camera and other hardware, how much of the computer it may use, and which
+ graphics card. Settings apply when an application starts; nothing runs in the
+ background.

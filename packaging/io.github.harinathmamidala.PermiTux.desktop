@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PermiTux
+Comment=Control what your applications may access
+Icon=security-high
+Exec=/usr/bin/permitux
+Categories=System;Security;
+Keywords=permissions;privacy;sandbox;gpu;
+StartupWMClass=io.github.harinathmamidala.PermiTux

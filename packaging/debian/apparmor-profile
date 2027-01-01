@@ -1,0 +1,11 @@
+# Ubuntu and some other systems let only programs with a profile create
+# sandboxes. PermiTux uses this one for its sandbox tool and for nothing else.
+# It belongs to the package "permitux" and is removed with it.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile permitux-sandbox flags=(unconfined) {
+  userns,
+
+  include if exists <local/permitux-sandbox>
+}

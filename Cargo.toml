@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = ["crates/permitux-core", "crates/permitux-launch", "crates/permitux"]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/harinathmamidala/permitux"
+
+[workspace.dependencies]
+permitux-core = { path = "crates/permitux-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+libc = "0.2"
+thiserror = "2"
+tempfile = "3"
+clap = { version = "4", features = ["derive"] }
+
+[profile.release]
+lto = "thin"
+strip = true

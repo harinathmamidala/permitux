@@ -1,0 +1,8 @@
+pre_remove() {
+  cat <<'MSG'
+==> PermiTux may have generated launchers in users' home folders. They stop
+    working once it is removed. If you did not run "permitux-launch uninstall"
+    first, delete the files that contain "X-PermiTux-Digest" in
+    ~/.local/share/applications and ~/.local/share/kio/servicemenus.
+MSG
+}

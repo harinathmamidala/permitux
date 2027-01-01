@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+    if [ -e /etc/apparmor.d/permitux-sandbox ]; then
+        if command -v apparmor_parser >/dev/null && [ -d /sys/kernel/security/apparmor ]; then
+            apparmor_parser -R /etc/apparmor.d/permitux-sandbox 2>/dev/null || true
+        fi
+        rm -f /etc/apparmor.d/permitux-sandbox
+    fi
+    echo "PermiTux may have made launchers in users' home folders, which stop working now."
+    echo "If you did not run \"permitux-launch uninstall\" first, delete the files that contain"
+    echo "\"X-PermiTux-Digest\" in ~/.local/share/applications and ~/.local/share/kio/servicemenus."
+fi
