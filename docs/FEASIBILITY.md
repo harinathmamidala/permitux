@@ -86,7 +86,11 @@ restricted app what it can still reach.
 | Ubuntu 26.04 | virtual machine without a desktop, .deb | enforcement and engine tests |
 | Fedora 45, SELinux enforcing | virtual machine without a desktop, .rpm | enforcement and engine tests |
 | Debian 13 with XFCE, Cinnamon, MATE, LXQt, Budgie (X11) | virtual machine, .deb | enforcement and engine tests; on each desktop the window, and a normal click in the menu starts the app with its saved restriction |
-| Ubuntu 22.04, Debian 12, Mint 22.3, Devuan 6, Fedora 45, openSUSE Tumbleweed, AlmaLinux 9 | their programs and libraries on the development machine's kernel | all tests |
+| Ubuntu 22.04, Debian 12, Devuan 6, Fedora 45, openSUSE Tumbleweed, AlmaLinux 9 | their programs and libraries on the development machine's kernel | all tests |
+| Arch, Ubuntu 22.04, 24.04 and 26.04, Debian 12 and 13, Fedora 45, openSUSE Tumbleweed, AlmaLinux 9 | the same way | compiled as the README says; release files installed, started and removed; a restricted app is offline |
+| Linux Mint | the same way, on a system with the base of Mint 21 | all tests; compiled; .deb installed, started and removed. Mint 22 has the base of Ubuntu 24.04 |
+
+The release files also run on processors without AVX (tried with an emulated model from 2008).
 
 Not tried: AMD graphics, Snap, openSUSE Leap (its repository was damaged that day), COSMIC,
 Hyprland and Sway, NixOS, and systems without glibc such as Alpine.
